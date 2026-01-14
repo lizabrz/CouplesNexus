@@ -1,0 +1,22 @@
+﻿@model List<CouplesNexus.Models.Feedback>
+@{
+    ViewData["Title"] = "Отзывы";
+}
+
+<div class="container mt-4">
+    <h2>📩 Сообщения от пользователей</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary mb-3">⬅ Назад</a>
+
+    <div class="list-group">
+        @foreach (var f in Model)
+        {
+            <div class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">User ID: @f.UserId</h5>
+                    <small>@f.DateSent.ToLocalTime()</small>
+                </div>
+                <p class="mb-1">@f.Message</p>
+            </div>
+        }
+    </div>
+</div>

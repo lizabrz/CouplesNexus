@@ -1,0 +1,90 @@
+﻿@model List<CouplesNexus.Controllers.AdminUserViewModel>
+@{
+    ViewData["Title"] = "Админка";
+}
+
+<div class="container mt-4">
+    <h2>👮 Панель Администратора</h2>
+
+    <div class="card mb-4 border-primary">
+        <div class="card-header">📢 Глобальное объявление (на главную всем)</div>
+        <div class="card-body">
+            <form asp-action="CreateGlobalNotification" method="post" class="d-flex gap-2">
+                <input name="message" class="form-control" placeholder="Например: Скоро обновление..." required />
+                <button class="btn btn-primary">Опубликовать</button>
+            </form>
+        </div>
+    </div>
+
+    <table class="table table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Email</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr class="@(u.IsBlocked ? "table-danger" : "")">
+                    <td>@u.Email <br /> <small class="text-muted">ID: @u.Id</small></td>
+                    <td>
+                        @if (u.IsBlocked)
+                        {
+                            <span class="badge bg-danger">ЗАБЛОКИРОВАН</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-success">Активен</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-action="ToggleBlock" method="post" class="d-inline">
+                            <input type="hidden" name="userId" value="@u.Id" />
+                            @if (u.IsBlocked)
+                            {
+                                <button class="btn btn-sm btn-success">Разблокировать</button>
+                            }
+                            else
+                            {
+
+                                <button class="btn btn-sm btn-warning">Заблокировать</button>
+                            }
+                        </form>
+
+                        <form asp-action="DeleteUser" method="post" class="d-inline" onsubmit="return confirm('Удалить навсегда?');">
+                            <input type="hidden" name="userId" value="@u.Id" />
+                            <button class="btn btn-sm btn-danger">Удалить</button>
+                        </form>
+
+                        <button class="btn btn-sm btn-info" onclick="promptNotify('@u.Id')">📩 Написать</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function promptNotify(userId) {
+        let msg = prompt("Введите сообщение для пользователя:");
+        if (msg) {
+            // Отправляем форму через JS (костыль для быстроты)
+            let form = document.createElement('form');
+            form.method = 'post';
+            form.action = '/Admin/SendPersonalNotification';
+
+            let idInput = document.createElement('input');
+            idInput.name = 'userId'; idInput.value = userId;
+
+            let msgInput = document.createElement('input');
+            msgInput.name = 'message'; msgInput.value = msg;
+
+            form.appendChild(idInput); form.appendChild(msgInput);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+</script>

@@ -1,0 +1,101 @@
+﻿@model CouplesNexus.Controllers.WishlistViewModel
+@{
+    ViewData["Title"] = "Вишлисты";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🎁 Желания</h2>
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                Сортировка
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" asp-action="Index" asp-route-sortOrder="date_desc">Сначала новые</a></li>
+                <li><a class="dropdown-item" asp-action="Index" asp-route-sortOrder="desire_desc">Сначала самые желанные</a></li>
+                <li><a class="dropdown-item" asp-action="Index" asp-route-sortOrder="category">По категории</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="wishTabs">
+        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#mine">Мои желания</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#partner">Желания партнера</a></li>
+    </ul>
+
+    <div class="tab-content mt-3">
+        <div class="tab-pane fade show active" id="mine">
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <h5>Добавить желание</h5>
+                    <form asp-action="Create" method="post" class="row g-2">
+                        <div class="col-md-3"><input name="Title" class="form-control" placeholder="Название" required /></div>
+                        <div class="col-md-2"><input name="Category" class="form-control" placeholder="Категория" /></div>
+                        <div class="col-md-2"><input name="Link" class="form-control" placeholder="Ссылка" /></div>
+                        <div class="col-md-3">
+                            <select name="Desire" class="form-select">
+                                <option value="1">Ну такое</option>
+                                <option value="2">Хотелось бы</option>
+                                <option value="3" selected>Очень хочу</option>
+                                <option value="4">🔥 МЕЧТА</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2"><button class="btn btn-success w-100">Добавить</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row">
+                @foreach (var item in Model.MyWishes)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm border-@GetColor(item.Desire)">
+                            <div class="card-body">
+                                <h5 class="card-title">@item.Title</h5>
+                                <span class="badge bg-secondary">@item.Category</span>
+                                <span class="badge bg-@GetColor(item.Desire)">@item.Desire</span>
+                                @if (!string.IsNullOrEmpty(item.Link))
+                                {
+                                    <a href="@item.Link" target="_blank" class="d-block mt-2">🔗 Ссылка</a>
+                                }
+                                <form asp-action="Delete" method="post" class="mt-2 text-end">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="partner">
+            <div class="row">
+                @foreach (var item in Model.PartnerWishes)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm border-@GetColor(item.Desire)">
+                            <div class="card-body">
+                                <h5 class="card-title">@item.Title</h5>
+                                <span class="badge bg-secondary">@item.Category</span>
+                                <span class="badge bg-@GetColor(item.Desire)">@item.Desire</span>
+                                @if (!string.IsNullOrEmpty(item.Link))
+                                {
+                                    <a href="@item.Link" target="_blank" class="d-block mt-2">🔗 Ссылка</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetColor(CouplesNexus.Models.DesireLevel l)
+    {
+        return l == CouplesNexus.Models.DesireLevel.Extreme ? "danger" :
+               l == CouplesNexus.Models.DesireLevel.High ? "warning" : "info";
+    }
+}

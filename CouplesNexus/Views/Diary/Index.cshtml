@@ -1,0 +1,153 @@
+﻿@model CouplesNexus.Models.ViewModels.DiaryViewModel
+@using CouplesNexus.Models
+
+@{
+    ViewData["Title"] = "Дневник";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="card mb-4 bg-light border-0">
+        <div class="card-body">
+            <form method="get" asp-action="Index">
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <input type="text" name="searchQuery" class="form-control" placeholder="Поиск по тексту..." value="@Model.SearchQuery">
+                    </div>
+                    <div class="col-md-4">
+                        <input type="date" name="searchDate" class="form-control" value="@(Model.SearchDate?.ToString("yyyy-MM-dd"))">
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-outline-primary">🔍 Найти</button>
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.SearchQuery) || Model.SearchDate.HasValue)
+                {
+                    <div class="mt-2 text-end">
+                        <a asp-action="Index" class="text-danger small text-decoration-none">✖ Сбросить фильтры</a>
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs nav-fill" id="diaryTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold" id="my-tab" data-bs-toggle="tab" data-bs-target="#my" type="button">
+                📖 Мой дневник
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="partner-tab" data-bs-toggle="tab" data-bs-target="#partner" type="button">
+                ❤️ Дневник @Model.PartnerName
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content mt-3">
+        <div class="tab-pane fade show active" id="my">
+            <div class="card shadow-sm mb-4 border-primary">
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <textarea name="content" class="form-control mb-3" rows="3" placeholder="Что у вас на душе?" required></textarea>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="publicSwitch" name="isPublic" value="true">
+                                <label class="form-check-label" for="publicSwitch">Видно партнеру</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary px-4">Опубликовать</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @foreach (var entry in Model.MyEntries)
+            {
+                <div class="card mb-3 shadow-sm @(entry.IsPublic ? "border-success" : "border-light")">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">@entry.CreatedAt.ToLocalTime().ToString("f")</small>
+                            <span class="badge @(entry.IsPublic ? "bg-success" : "bg-secondary")">
+                                @(entry.IsPublic ? "Публично" : "Личное 🔒")
+                            </span>
+                        </div>
+                        <p class="card-text mt-3 fs-5" style="white-space: pre-wrap;">@entry.Content</p>
+
+                        @if (entry.Reactions.Any())
+                        {
+                            <div class="mt-2 border-top pt-2">
+                                <small class="text-muted">Реакции:</small>
+                                <span class="fs-4">
+                                    @foreach (var r in entry.Reactions)
+                                    {
+                                        <span class="me-1">
+                                            @(r.Type == ReactionType.Like ? "👍" : r.Type == ReactionType.Love ? "❤️" : r.Type == ReactionType.Sad ? "😢" : "🔥")
+                                        </span>
+                                    }
+                                </span>
+                            </div>
+                        }
+
+                        <form asp-action="Delete" method="post" class="mt-2 text-end">
+                            <input type="hidden" name="id" value="@entry.Id" />
+                            <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="tab-pane fade" id="partner">
+            @if (!Model.PartnerEntries.Any())
+            {
+                <div class="text-center mt-5 text-muted">
+                    <h4>📭 Пусто</h4>
+                    <p>Ничего не найдено или партнер пока не писал публично.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var entry in Model.PartnerEntries)
+                {
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <small class="text-muted">@entry.CreatedAt.ToLocalTime().ToString("f")</small>
+                            <p class="card-text mt-3 fs-5" style="white-space: pre-wrap;">@entry.Content</p>
+                            <hr />
+
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="text-muted small me-2">Реакция:</span>
+                                <form asp-action="React" method="post" class="d-inline">
+                                    <input type="hidden" name="entryId" value="@entry.Id" />
+                                    <button name="type" value="Like" class="btn btn-outline-primary border-0 fs-4 py-0 px-2">👍</button>
+                                </form>
+                                <form asp-action="React" method="post" class="d-inline">
+                                    <input type="hidden" name="entryId" value="@entry.Id" />
+                                    <button name="type" value="Love" class="btn btn-outline-danger border-0 fs-4 py-0 px-2">❤️</button>
+                                </form>
+                                <form asp-action="React" method="post" class="d-inline">
+                                    <input type="hidden" name="entryId" value="@entry.Id" />
+                                    <button name="type" value="Sad" class="btn btn-outline-warning border-0 fs-4 py-0 px-2">😢</button>
+                                </form>
+                                <form asp-action="React" method="post" class="d-inline">
+                                    <input type="hidden" name="entryId" value="@entry.Id" />
+                                    <button name="type" value="Fire" class="btn btn-outline-dark border-0 fs-4 py-0 px-2">🔥</button>
+                                </form>
+                            </div>
+
+                            @{
+                                var myReact = entry.Reactions.FirstOrDefault(r => r.UserId != entry.UserId);
+                            }
+                            @if (myReact != null)
+                            {
+                                <div class="mt-2 text-success small">
+                                    Вы: @(myReact.Type == ReactionType.Like ? "👍" : myReact.Type == ReactionType.Love ? "❤️" : myReact.Type == ReactionType.Sad ? "😢" : "🔥")
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

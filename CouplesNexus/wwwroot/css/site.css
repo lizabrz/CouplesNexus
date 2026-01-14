@@ -1,0 +1,194 @@
+﻿/* === 1. ГЛОБАЛЬНЫЕ НАСТРОЙКИ === */
+:root {
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --accent-color: #ff4b1f;
+    --gradient-main: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    --gradient-hover: linear-gradient(135deg, #5b0eb0 0%, #1e63d8 100%);
+    --gradient-danger: linear-gradient(135deg, #ff4b1f 0%, #ff9068 100%);
+    --bg-color: #f8f9fa;
+    --card-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    --hover-shadow: 0 15px 25px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: #2c3e50;
+    overflow-x: hidden;
+}
+
+/* Плавное появление страниц */
+main {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === 2. НАВИГАЦИЯ (Glassmorphism) === */
+.navbar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+    border-bottom: none !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+    .nav-link:hover {
+        color: var(--primary-color) !important;
+    }
+
+/* === 3. КАРТОЧКИ (Cards) === */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    background: #fff;
+    overflow: hidden;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--hover-shadow);
+    }
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 600;
+    padding: 1.2rem;
+}
+
+/* === 4. КНОПКИ (Buttons) === */
+.btn {
+    border-radius: 50px; /* Круглые кнопки */
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary {
+    background: var(--gradient-main);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: var(--gradient-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+    }
+
+.btn-danger {
+    background: var(--gradient-danger);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+    .btn-outline-primary:hover {
+        background: var(--primary-color);
+        color: white;
+    }
+
+/* === 5. ПОЛЯ ВВОДА (Inputs) === */
+.form-control {
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    padding: 0.8rem;
+    transition: all 0.2s;
+    background: #fdfdfd;
+}
+
+    .form-control:focus {
+        box-shadow: 0 0 0 4px rgba(106, 17, 203, 0.1);
+        border-color: var(--primary-color);
+        background: #fff;
+    }
+
+/* === 6. ТАБЛИЦЫ === */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Отступы между строками */
+}
+
+    .table tbody tr {
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        border-radius: 10px;
+    }
+
+    .table td, .table th {
+        border: none;
+        vertical-align: middle;
+        padding: 1rem;
+    }
+
+        .table td:first-child, .table th:first-child {
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .table td:last-child, .table th:last-child {
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+/* === 7. ТАБЫ (Дневник) === */
+.nav-tabs {
+    border-bottom: none;
+    gap: 10px;
+}
+
+    .nav-tabs .nav-link {
+        border: none;
+        border-radius: 10px;
+        background: #eee;
+        color: #555;
+    }
+
+        .nav-tabs .nav-link.active {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+/* === 8. ЛИСТ ГРУППЫ (Уведомления) === */
+.list-group-item {
+    border: none;
+    margin-bottom: 10px;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: transform 0.2s;
+}
+
+    .list-group-item:hover {
+        transform: scale(1.01);
+    }

@@ -1,0 +1,38 @@
+﻿@model List<CouplesNexus.Models.Notification>
+@{
+    ViewData["Title"] = "Уведомления";
+}
+
+<div class="container mt-4">
+    <h2>🔔 Ваши уведомления</h2>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Новых уведомлений нет.</p>
+    }
+    else
+    {
+        <div class="list-group shadow-sm">
+            @foreach (var n in Model)
+            {
+                <div class="list-group-item @(n.Type == "System" ? "list-group-item-warning" : "list-group-item-light")">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">
+                            @if (n.Type == "System")
+                            {
+                                <span>📢 Объявление системы</span>
+                            }
+                            else
+                            {
+
+                                <span>📩 Личное сообщение</span>
+                            }
+                        </h5>
+                        <small class="text-muted">@n.CreatedAt.ToLocalTime()</small>
+                    </div>
+                    <p class="mb-1 fs-5">@n.Message</p>
+                </div>
+            }
+        </div>
+    }
+</div>

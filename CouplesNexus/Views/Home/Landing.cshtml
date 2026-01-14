@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Добро пожаловать";
+}
+
+<div class="container text-center mt-5">
+    <div class="jumbotron bg-light p-5 rounded-3 border shadow-sm">
+        <h1 class="display-3 fw-bold text-primary">Couples Nexus</h1>
+        <p class="lead mt-3">Ваш персональный помощник в построении гармоничных отношений.</p>
+        <hr class="my-4">
+        <p>Пройдите психологические тесты, узнайте "Языки любви" партнера и научитесь избегать конфликтов на основе данных.</p>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a class="btn btn-primary btn-lg px-5" asp-controller="Account" asp-action="Register" role="button">Начать бесплатно</a>
+            <a class="btn btn-outline-secondary btn-lg px-5" asp-controller="Account" asp-action="Login" role="button">Войти</a>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <h3>🔬 Научный подход</h3>
+            <p>Мы используем проверенные методики анализа совместимости и психотипов.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>❤️ Для пар</h3>
+            <p>Сравните свои результаты с партнером и найдите точки соприкосновения.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>🔒 Безопасно</h3>
+            <p>Ваши данные надежно защищены и доступны только вам и вашей половинке.</p>
+        </div>
+    </div>
+</div>

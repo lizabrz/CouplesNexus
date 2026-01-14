@@ -1,0 +1,177 @@
+﻿@model CouplesNexus.Models.ViewModels.AnalyticsViewModel
+@using CouplesNexus.Models
+
+@{
+    ViewData["Title"] = "Аналитика отношений";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="text-center mb-4 fw-bold text-primary">Карта вашей совместимости</h2>
+
+    @if (!Model.HasMyLoveData)
+    {
+        <div class="alert alert-warning text-center shadow-sm">
+            <h4>👋 Давайте начнем!</h4>
+            <p>Для построения графиков вам нужно пройти первый тест.</p>
+            <a class="btn btn-primary" asp-controller="Tests" asp-action="Index">Пройти: 5 Языков Любви</a>
+        </div>
+    }
+    else
+    {
+        <div class="row mb-5">
+            <div class="col-lg-7">
+                <div class="card shadow h-100">
+                    <div class="card-header bg-white py-3 border-bottom-0">
+                        <h5 class="m-0 font-weight-bold text-primary">❤️ Радар Языков Любви</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="loveChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow h-100 border-success">
+                    <div class="card-header bg-success text-white py-3">
+                        <h5 class="m-0 fw-bold">🧠 Расшифровка</h5>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="text-muted">Вы:</h5>
+                        <p class="fs-5">Ведущий язык: <span class="badge bg-primary">@GetDominantLanguage(Model.MyLoveResult)</span></p>
+
+                        <hr class="my-4" />
+
+                        <h5 class="text-muted">@Model.PartnerName:</h5>
+                        @if (Model.HasPartnerLoveData)
+                        {
+                            <p class="fs-5">Ведущий язык: <span class="badge bg-danger">@GetDominantLanguage(Model.PartnerLoveResult)</span></p>
+                        }
+                        else
+                        {
+                            <div class="alert alert-secondary">
+                                <small>Партнер еще не прошел тест. Пригласите его!</small>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.HasPartnerStressData)
+        {
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="m-0 fw-bold">⚠️ Зоны риска: Что бесит партнера?</h5>
+                </div>
+                <div class="card-body bg-light">
+                    <p class="lead">Мы проанализировали триггеры @Model.PartnerName. Вот чего стоит избегать:</p>
+
+                    <div class="row text-center mt-4">
+                        @{
+                            var pStress = Model.PartnerStressResult;
+                            // Простая логика: выводим всё, что выше 7 баллов
+                        }
+
+                        @if (pStress.Messiness >= 7)
+                        {
+                            <div class="col-md-4 mb-3"><div class="p-3 bg-white rounded shadow-sm border border-danger">🧦 <strong>Беспорядок</strong><br>Уровень злости: @pStress.Messiness/10</div></div>
+                        }
+                        @if (pStress.Tardiness >= 7)
+                        {
+                            <div class="col-md-4 mb-3"><div class="p-3 bg-white rounded shadow-sm border border-danger">⌚ <strong>Опоздания</strong><br>Уровень злости: @pStress.Tardiness/10</div></div>
+                        }
+                        @if (pStress.Noise >= 7)
+                        {
+                            <div class="col-md-4 mb-3"><div class="p-3 bg-white rounded shadow-sm border border-danger">🔊 <strong>Громкий шум</strong><br>Уровень злости: @pStress.Noise/10</div></div>
+                        }
+                        @if (pStress.Spending >= 7)
+                        {
+                            <div class="col-md-4 mb-3"><div class="p-3 bg-white rounded shadow-sm border border-danger">💸 <strong>Траты денег</strong><br>Уровень злости: @pStress.Spending/10</div></div>
+                        }
+                        @if (pStress.Silence >= 7)
+                        {
+                            <div class="col-md-4 mb-3"><div class="p-3 bg-white rounded shadow-sm border border-danger">🤐 <strong>Игнорирование</strong><br>Уровень злости: @pStress.Silence/10</div></div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else if (Model.HasMyLoveData && !Model.HasMyStressData)
+        {
+            <div class="text-center mt-4">
+                <a class="btn btn-outline-danger btn-lg" asp-controller="Tests" asp-action="Stress">Пройти тест на Стресс-факторы</a>
+            </div>
+        }
+    }
+</div>
+
+@functions {
+    string GetDominantLanguage(LoveLanguageResult r)
+    {
+        if (r == null) return "Нет данных";
+        var scores = new Dictionary<string, int> {
+            { "Слова поощрения", r.WordsOfAffirmation },
+            { "Время", r.QualityTime },
+            { "Подарки", r.ReceivingGifts },
+            { "Помощь", r.ActsOfService },
+            { "Прикосновения", r.PhysicalTouch }
+        };
+        return scores.OrderByDescending(x => x.Value).First().Key;
+    }
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+@if (Model.HasMyLoveData)
+{
+    <script>
+        const ctx = document.getElementById('loveChart');
+
+        // Мои данные
+        const myData = [@Model.MyLoveResult.WordsOfAffirmation, @Model.MyLoveResult.QualityTime, @Model.MyLoveResult.ReceivingGifts, @Model.MyLoveResult.ActsOfService, @Model.MyLoveResult.PhysicalTouch];
+
+        // Данные партнера (или нули)
+        const partnerData = [
+            @(Model.HasPartnerLoveData? Model.PartnerLoveResult.WordsOfAffirmation : 0),
+            @(Model.HasPartnerLoveData? Model.PartnerLoveResult.QualityTime : 0),
+            @(Model.HasPartnerLoveData? Model.PartnerLoveResult.ReceivingGifts : 0),
+            @(Model.HasPartnerLoveData? Model.PartnerLoveResult.ActsOfService : 0),
+            @(Model.HasPartnerLoveData? Model.PartnerLoveResult.PhysicalTouch : 0)
+        ];
+
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Слова', 'Время', 'Подарки', 'Помощь', 'Прикосновения'],
+                datasets: [{
+                    label: 'Вы',
+                    data: myData,
+                    fill: true,
+                    backgroundColor: 'rgba(13, 110, 253, 0.2)',
+                    borderColor: 'rgb(13, 110, 253)',
+                    pointBackgroundColor: 'rgb(13, 110, 253)',
+                }, {
+                    label: '@Model.PartnerName',
+                    data: partnerData,
+                    fill: true,
+                    backgroundColor: 'rgba(220, 53, 69, 0.2)',
+                    borderColor: 'rgb(220, 53, 69)',
+                    pointBackgroundColor: 'rgb(220, 53, 69)',
+                }]
+            },
+            options: {
+                elements: { line: { borderWidth: 3 } },
+                scales: {
+                    r: {
+                        angleLines: { display: false },
+                        suggestedMin: 0,
+                        suggestedMax: 10,
+                        pointLabels: {
+                            font: { size: 14 }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

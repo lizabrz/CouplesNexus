@@ -1,0 +1,41 @@
+﻿@model List<CouplesNexus.Services.QuestionModel>
+
+@{
+    ViewData["Title"] = "Тест: Языки Любви";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Тест: 5 Языков Любви</h2>
+    <div class="alert alert-info">
+        Выберите утверждение, которое подходит вам больше. Не задумывайтесь слишком долго.
+    </div>
+
+    <form asp-action="Submit" method="post">
+        @foreach (var q in Model)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Вопрос @q.Id</h5>
+
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="radio" name="q_@q.Id" id="q_@(q.Id)_A" value="@q.ValueA" required>
+                        <label class="form-check-label fs-5" for="q_@(q.Id)_A">
+                            @q.TextA
+                        </label>
+                    </div>
+
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="radio" name="q_@q.Id" id="q_@(q.Id)_B" value="@q.ValueB" required>
+                        <label class="form-check-label fs-5" for="q_@(q.Id)_B">
+                            @q.TextB
+                        </label>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="d-grid gap-2 mt-4 mb-5">
+            <button type="submit" class="btn btn-primary btn-lg">Завершить тест и узнать результат</button>
+        </div>
+    </form>
+</div>

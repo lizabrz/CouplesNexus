@@ -1,0 +1,75 @@
+﻿@model CouplesNexus.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="container mt-4 mb-5">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <h2>👤 Мой Профиль</h2>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>@Model.UserName</h4>
+                    <p class="text-muted">@Model.Email</p>
+                    <p>Код приглашения: <strong class="fs-4 text-primary">@Model.InviteCode</strong></p>
+                    <hr>
+                    <a asp-controller="Analytics" asp-action="Index" class="btn btn-outline-primary w-100 mb-2">📊 Моя Аналитика</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white fw-bold">🔒 Смена пароля</div>
+                <div class="card-body">
+                    <form asp-action="ChangePassword" method="post">
+                        <div class="row g-2">
+                            <div class="col-md-5">
+                                <input type="password" name="oldPassword" class="form-control" placeholder="Старый пароль" required>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="password" name="newPassword" class="form-control" placeholder="Новый пароль" required>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-secondary w-100">OK</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white fw-bold">✉️ Техподдержка</div>
+                <div class="card-body">
+                    <form asp-action="SendFeedback" method="post">
+                        <textarea name="message" class="form-control mb-2" placeholder="Ваше сообщение или предложение..." required></textarea>
+                        <button class="btn btn-success">Отправить</button>
+                    </form>
+                </div>
+            </div>
+
+            @if (Model.PartnerId != null)
+            {
+                <div class="card border-danger shadow-sm">
+                    <div class="card-header bg-danger text-white">💔 Опасная зона</div>
+                    <div class="card-body">
+                        <p>Вы можете разорвать связь с партнером. Это действие удалит доступ к общим данным.</p>
+                        <form asp-action="BreakUp" method="post" onsubmit="return confirm('Вы точно хотите разорвать отношения?');">
+                            <button class="btn btn-danger">Разорвать отношения</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
