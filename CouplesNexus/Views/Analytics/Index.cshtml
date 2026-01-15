@@ -5,36 +5,39 @@
 }
 
 <div class="container mt-4 mb-5">
-    <h2 class="text-center mb-4 fw-bold">📊 Карта вашей совместимости</h2>
+    <h2 class="text-center mb-4 fw-bold" style="font-family: 'Playfair Display'"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Карта совместимости</h2>
 
     @if (!Model.HasMyLoveData)
     {
-        <div class="alert alert-warning text-center">
-            <h4>Нет данных</h4>
-            <a class="btn btn-primary" asp-controller="Tests" asp-action="Index">Пройти тесты</a>
+        <div class="alert alert-warning text-center border-0 shadow-sm">
+            <h4 class="fw-bold"><i class="bi bi-clipboard-x me-2"></i>Нет данных</h4>
+            <p>Чтобы увидеть аналитику, нужно пройти тесты.</p>
+            <a class="btn btn-primary rounded-pill mt-2" asp-controller="Tests" asp-action="Index">Пройти тесты</a>
         </div>
     }
     else
     {
-        <div class="row mb-5">
+        <div class="row mb-5 g-4">
             <div class="col-lg-6">
-                <div class="card shadow h-100">
-                    <div class="card-header fw-bold">❤️ Языки Любви</div>
+                <div class="card shadow border-0 h-100">
+                    <div class="card-header fw-bold bg-transparent"><i class="bi bi-heart-fill text-danger me-2"></i>Языки Любви</div>
                     <div class="card-body"><canvas id="loveChart"></canvas></div>
                 </div>
             </div>
             <div class="col-lg-6">
-                <div class="card shadow h-100">
-                    <div class="card-header fw-bold">🔥 Стиль Конфликтов</div>
-                    <div class="card-body">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-header fw-bold bg-transparent"><i class="bi bi-fire text-warning me-2"></i>Стиль Конфликтов</div>
+                    <div class="card-body d-flex align-items-center justify-content-center">
                         @if (Model.HasMyConflictData)
                         {
-                            <canvas id="conflictChart"></canvas>
+                            <canvas id="conflictChart" style="max-height: 300px;"></canvas>
                         }
                         else
                         {
-
-                            <p class="text-muted text-center mt-5">Вы еще не прошли тест на конфликты.</p>
+                            <div class="text-muted text-center">
+                                <i class="bi bi-clipboard-data display-4 opacity-25"></i>
+                                <p class="mt-3">Вы еще не прошли тест на конфликты.</p>
+                            </div>
                         }
                     </div>
                 </div>
@@ -43,28 +46,28 @@
 
         @if (Model.HasPartnerStressData)
         {
-            <div class="card shadow border-danger mb-4">
-                <div class="card-header bg-danger text-white fw-bold">⚠️ Зоны риска (Что бесит партнера)</div>
+            <div class="card shadow-hover border-0 border-start border-danger border-5 mb-4">
+                <div class="card-header bg-transparent fw-bold text-danger"><i class="bi bi-exclamation-octagon-fill me-2"></i>Зоны риска (Что раздражает партнера)</div>
                 <div class="card-body">
-                    <div class="row text-center">
+                    <div class="row text-center g-3">
                         @{
                             var ps = Model.PartnerStressResult;
                         }
                         @if (ps.Messiness >= 7)
                         {
-                            <div class="col-md-3"><div class="alert alert-danger">🧦 Беспорядок: @ps.Messiness/10</div></div>
+                            <div class="col-md-3"><div class="p-3 bg-danger bg-opacity-10 rounded text-danger fw-bold"><i class="bi bi-basket2-fill d-block fs-3 mb-1"></i> Беспорядок: @ps.Messiness/10</div></div>
                         }
                         @if (ps.Tardiness >= 7)
                         {
-                            <div class="col-md-3"><div class="alert alert-danger">⌚ Опоздания: @ps.Tardiness/10</div></div>
+                            <div class="col-md-3"><div class="p-3 bg-danger bg-opacity-10 rounded text-danger fw-bold"><i class="bi bi-alarm-fill d-block fs-3 mb-1"></i> Опоздания: @ps.Tardiness/10</div></div>
                         }
                         @if (ps.Noise >= 7)
                         {
-                            <div class="col-md-3"><div class="alert alert-danger">🔊 Шум: @ps.Noise/10</div></div>
+                            <div class="col-md-3"><div class="p-3 bg-danger bg-opacity-10 rounded text-danger fw-bold"><i class="bi bi-volume-up-fill d-block fs-3 mb-1"></i> Шум: @ps.Noise/10</div></div>
                         }
                         @if (ps.Spending >= 7)
                         {
-                            <div class="col-md-3"><div class="alert alert-danger">💸 Траты: @ps.Spending/10</div></div>
+                            <div class="col-md-3"><div class="p-3 bg-danger bg-opacity-10 rounded text-danger fw-bold"><i class="bi bi-cash-coin d-block fs-3 mb-1"></i> Траты: @ps.Spending/10</div></div>
                         }
                     </div>
                 </div>
@@ -76,7 +79,7 @@
 @if (Model.HasMyLoveData)
 {
     <script>
-        // 1. Языки Любви
+        // Код графиков оставляем без изменений, он чистый JS
         new Chart(document.getElementById('loveChart'), {
             type: 'radar',
             data: {
@@ -84,17 +87,16 @@
                 datasets: [{
                     label: 'Вы',
                     data: [@Model.MyLoveResult.WordsOfAffirmation, @Model.MyLoveResult.QualityTime, @Model.MyLoveResult.ReceivingGifts, @Model.MyLoveResult.ActsOfService, @Model.MyLoveResult.PhysicalTouch],
-                    fill: true, backgroundColor: 'rgba(106, 17, 203, 0.2)', borderColor: '#6a11cb'
+                    fill: true, backgroundColor: 'rgba(123, 44, 191, 0.2)', borderColor: '#7b2cbf'
                 }, {
                     label: '@Model.PartnerName',
                     data: [@(Model.HasPartnerLoveData? Model.PartnerLoveResult.WordsOfAffirmation : 0), @(Model.HasPartnerLoveData? Model.PartnerLoveResult.QualityTime : 0), @(Model.HasPartnerLoveData? Model.PartnerLoveResult.ReceivingGifts : 0), @(Model.HasPartnerLoveData? Model.PartnerLoveResult.ActsOfService : 0), @(Model.HasPartnerLoveData? Model.PartnerLoveResult.PhysicalTouch : 0)],
-                    fill: true, backgroundColor: 'rgba(255, 75, 31, 0.2)', borderColor: '#ff4b1f'
+                    fill: true, backgroundColor: 'rgba(255, 0, 110, 0.2)', borderColor: '#ff006e'
                 }]
             },
             options: { scales: { r: { suggestedMin: 0, suggestedMax: 10 } } }
         });
 
-        // 2. Конфликты (Если есть данные)
         @if (Model.HasMyConflictData)
         {
                 <text>
@@ -105,12 +107,12 @@
                         datasets: [{
                             label: 'Вы',
                             data: [@Model.MyConflict.Avoiding, @Model.MyConflict.Yielding, @Model.MyConflict.Fighting, @Model.MyConflict.Cooperating, @Model.MyConflict.Compromising],
-                            backgroundColor: '#6a11cb'
+                            backgroundColor: '#7b2cbf'
                         },
                         {
                             label: '@Model.PartnerName',
                             data: [@(Model.HasPartnerConflictData? Model.PartnerConflict.Avoiding : 0), @(Model.HasPartnerConflictData? Model.PartnerConflict.Yielding : 0), @(Model.HasPartnerConflictData? Model.PartnerConflict.Fighting : 0), @(Model.HasPartnerConflictData? Model.PartnerConflict.Cooperating : 0), @(Model.HasPartnerConflictData? Model.PartnerConflict.Compromising : 0)],
-                            backgroundColor: '#ff4b1f'
+                            backgroundColor: '#ff006e'
                         }]
                     },
                     options: { scales: { y: { beginAtZero: true, max: 10 } } }

@@ -1,72 +1,69 @@
-﻿/* === 1. ИМПОРТ ШРИФТОВ === */
-/* Вставляем это прямо в CSS, чтобы не засорять HTML, или оставляем в Layout (лучше в Layout для скорости) */
-
+﻿/* === 1. ИМПОРТ ШРИФТОВ И ПЕРЕМЕННЫЕ === */
 :root {
-    /* --- СВЕТЛАЯ ТЕМА --- */
-    --bg-body: #f8f9fa;
+    /* Светлая тема */
+    --bg-body: #fdfbf7;
     --bg-card: #ffffff;
     --bg-nav: rgba(255, 255, 255, 0.95);
-    --text-main: #2c3e50;
-    --text-muted: #6c757d;
-    --text-inverse: #ffffff;
-    /* Фиолетово-Розовый Градиент */
-    --primary-color: #7b2cbf;
-    --primary-gradient: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 100%);
-    --accent-gradient: linear-gradient(135deg, #ff006e 0%, #ff5400 100%);
-    --input-bg: #ffffff;
-    --input-border: #dee2e6;
-    --input-text: #212529;
-    --shadow-soft: 0 10px 25px rgba(0,0,0,0.05);
-    --shadow-hover: 0 15px 35px rgba(123, 44, 191, 0.2);
-    --radius: 16px;
+    --text-main: #2c2c2c;
+    --text-muted: #787878;
+    /* Градиент */
+    --primary-color: #8E2DE2;
+    --primary-gradient: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+    --input-bg: #f8f9fa;
+    --input-border: #e0e0e0;
+    --input-text: #333;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 35px rgba(142, 45, 226, 0.15);
+    --radius-card: 20px;
+    --radius-btn: 50px;
 }
 
-/* --- ТЕМНАЯ ТЕМА (ИСПРАВЛЕННАЯ) --- */
+/* --- ТЕМНАЯ ТЕМА --- */
 [data-theme="dark"] {
     --bg-body: #121212;
     --bg-card: #1e1e1e;
-    --bg-nav: rgba(30, 30, 30, 0.95);
+    --bg-nav: rgba(25, 25, 25, 0.95);
     --text-main: #e0e0e0;
-    --text-muted: #adb5bd;
-    --text-inverse: #121212;
-    --primary-color: #c77dff; /* Светлее для контраста */
-    --primary-gradient: linear-gradient(135deg, #9d4edd 0%, #c77dff 100%);
-    /* Критично для форм! */
-    --input-bg: #2c2c2c;
+    --text-muted: #a0a0a0;
+    --primary-color: #bb86fc;
+    --primary-gradient: linear-gradient(135deg, #9D50BB 0%, #6E48AA 100%);
+    --input-bg: #2d2d2d;
     --input-border: #444;
     --input-text: #e0e0e0;
-    --shadow-soft: 0 10px 25px rgba(0,0,0,0.3);
-    --shadow-hover: 0 15px 35px rgba(157, 78, 221, 0.15);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 15px 35px rgba(157, 78, 221, 0.2);
 }
 
-/* === 2. БАЗА И ТИПОГРАФИКА === */
+/* === 2. БАЗА === */
 body {
     background-color: var(--bg-body);
     color: var(--text-main);
-    font-family: 'Raleway', sans-serif; /* Основной текст */
+    font-family: 'Raleway', sans-serif;
     transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden; /* Скрываем гориз. скролл */
 }
 
 h1, h2, h3, h4, h5 {
-    font-family: 'Playfair Display', serif; /* Заголовки */
+    font-family: 'Playfair Display', serif;
     font-weight: 700;
     color: var(--text-main);
 }
 
-.font-script {
+.logo-font, .font-script {
     font-family: 'Great Vibes', cursive;
     font-weight: 400;
 }
 
-/* === 3. НАВИГАЦИЯ === */
+/* === 3. КОМПОНЕНТЫ === */
 .navbar {
     background: var(--bg-nav) !important;
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 0.8rem 0;
 }
 
 .navbar-brand {
-    font-size: 2rem;
+    font-size: 1.8rem;
     background: var(--primary-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -75,91 +72,177 @@ h1, h2, h3, h4, h5 {
 .nav-link {
     font-weight: 600;
     color: var(--text-main) !important;
-    transition: color 0.2s;
+    padding: 0.5rem 1rem !important; /* Увеличили область клика */
 }
 
-    .nav-link:hover, .nav-link.active {
+    .nav-link:hover, .nav-link.text-highlight {
         color: var(--primary-color) !important;
     }
 
-/* === 4. КАРТОЧКИ === */
+/* Карточки */
 .card {
     background-color: var(--bg-card);
+    color: var(--text-main);
     border: none;
-    border-radius: var(--radius);
+    border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
     .card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-3px);
         box-shadow: var(--shadow-hover);
     }
 
 .card-header {
     background: transparent;
     border-bottom: 1px solid var(--input-border);
-    font-weight: 700;
 }
 
-/* === 5. ФОРМЫ (ФИКС ДЛЯ ТЕМНОЙ ТЕМЫ) === */
+/* Формы */
 .form-control, .form-select {
     background-color: var(--input-bg) !important;
     border: 1px solid var(--input-border);
     color: var(--input-text) !important;
     border-radius: 12px;
+    padding: 12px 15px;
 }
 
-    .form-control:focus, .form-select:focus {
-        background-color: var(--input-bg);
-        color: var(--input-text);
+    .form-control:focus {
+        box-shadow: 0 0 0 3px rgba(142, 45, 226, 0.2);
         border-color: var(--primary-color);
-        box-shadow: 0 0 0 3px rgba(123, 44, 191, 0.25);
     }
 
-    .form-control::placeholder {
-        color: var(--text-muted);
-        opacity: 0.7;
-    }
-
-/* === 6. КНОПКИ === */
+/* Кнопки */
 .btn {
-    border-radius: 50px;
+    border-radius: var(--radius-btn);
     font-weight: 600;
-    padding: 10px 24px;
+    padding: 10px 25px;
     border: none;
-    transition: 0.3s;
+    transition: all 0.3s;
 }
 
 .btn-primary {
     background: var(--primary-gradient);
     color: white;
-    box-shadow: 0 4px 15px rgba(123, 44, 191, 0.3);
 }
 
     .btn-primary:hover {
         transform: scale(1.02);
-        filter: brightness(1.1);
+        background: linear-gradient(135deg, #4A00E0 0%, #8E2DE2 100%);
     }
 
-/* === 7. ТАБЛИЦЫ === */
+/* Таблицы */
 .table {
     color: var(--text-main);
 }
 
     .table th {
-        background-color: var(--bg-card);
-        color: var(--text-main);
+        color: var(--text-muted);
         border-bottom: 2px solid var(--input-border);
+        background-color: var(--bg-card);
     }
 
     .table td {
         border-bottom: 1px solid var(--input-border);
-        vertical-align: middle;
+        background-color: var(--bg-card);
     }
 
-/* === 8. ИКОНКИ === */
-/* Иконки наследуют цвет текста, но можно задать спец цвета */
-.text-icon-primary {
-    color: var(--primary-color);
+/* Футер */
+.footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--input-border);
+    padding: 2rem 0;
+}
+
+/* ========================================= */
+/* 📱 МОБИЛЬНЫЙ АДАПТИВ (Responsive)         */
+/* ========================================= */
+@media (max-width: 768px) {
+    /* 1. Типографика */
+    h1.display-1 {
+        font-size: 3.5rem;
+    }
+    /* Уменьшаем огромные заголовки */
+    h1.display-3 {
+        font-size: 2.5rem;
+    }
+
+    h1.display-4 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+
+    .lead {
+        font-size: 1.1rem;
+    }
+
+    /* 2. Контейнеры */
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .card-body {
+        padding: 1.5rem !important;
+    }
+
+    /* 3. Навигация */
+    .navbar-collapse {
+        background-color: var(--bg-card);
+        padding: 1rem;
+        border-radius: 15px;
+        margin-top: 10px;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .navbar-nav .nav-item {
+        margin-bottom: 5px;
+    }
+
+    /* 4. Таблицы (Горизонтальный скролл) */
+    .table-responsive {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 5. Кнопки и формы */
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    /* Кнопки на всю ширину */
+    .d-flex.gap-2 {
+        flex-wrap: wrap;
+    }
+    /* Кнопки не слипаются */
+
+    /* 6. Специфические элементы */
+    /* Календарь на мобильном */
+    .fc-toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .fc-toolbar-title {
+        font-size: 1.2rem !important;
+    }
+
+    /* Скрываем лишнее в футере на совсем маленьких экранах */
+    .footer .row > div {
+        text-align: center !important;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Вишлист и Дневник */
+    .nav-pills .nav-link {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    /* Табы друг под другом */
 }
