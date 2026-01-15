@@ -3,14 +3,14 @@
     ViewData["Title"] = "Вишлисты";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>🎁 Желания</h2>
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-gift-fill text-primary me-2"></i>Список желаний</h2>
         <div class="dropdown">
-            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                Сортировка
+            <button class="btn btn-outline-secondary dropdown-toggle rounded-pill px-4" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-filter-left"></i> Сортировка
             </button>
-            <ul class="dropdown-menu">
+            <ul class="dropdown-menu shadow border-0">
                 <li><a class="dropdown-item" asp-action="Index" asp-route-sortOrder="date_desc">Сначала новые</a></li>
                 <li><a class="dropdown-item" asp-action="Index" asp-route-sortOrder="desire_desc">Сначала самые желанные</a></li>
                 <li><a class="dropdown-item" asp-action="Index" asp-route-sortOrder="category">По категории</a></li>
@@ -18,50 +18,90 @@
         </div>
     </div>
 
-    <ul class="nav nav-tabs" id="wishTabs">
-        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#mine">Мои желания</a></li>
-        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#partner">Желания партнера</a></li>
+    <ul class="nav nav-pills mb-4 gap-2" id="wishTabs">
+        <li class="nav-item">
+            <a class="nav-link active rounded-pill px-4" data-bs-toggle="tab" href="#mine">Мои желания</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-pill px-4" data-bs-toggle="tab" href="#partner">Желания партнера</a>
+        </li>
     </ul>
 
-    <div class="tab-content mt-3">
+    <div class="tab-content">
         <div class="tab-pane fade show active" id="mine">
-            <div class="card bg-light mb-3">
-                <div class="card-body">
-                    <h5>Добавить желание</h5>
-                    <form asp-action="Create" method="post" class="row g-2">
-                        <div class="col-md-3"><input name="Title" class="form-control" placeholder="Название" required /></div>
-                        <div class="col-md-2"><input name="Category" class="form-control" placeholder="Категория" /></div>
-                        <div class="col-md-2"><input name="Link" class="form-control" placeholder="Ссылка" /></div>
+
+            <div class="card mb-5 border-0 shadow-sm animate__animated animate__fadeInDown">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-3 fw-bold" style="font-family: 'Playfair Display'">✨ Добавить новое желание</h5>
+                    <form asp-action="Create" method="post" class="row g-3 align-items-end">
                         <div class="col-md-3">
+                            <label class="form-label small text-muted mb-1">Название</label>
+                            <input name="Title" class="form-control" placeholder="Что вы хотите?" required />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small text-muted mb-1">Категория</label>
+                            <input name="Category" class="form-control" placeholder="Одежда, Техника..." />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small text-muted mb-1">Ссылка</label>
+                            <input name="Link" class="form-control" placeholder="https://..." />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small text-muted mb-1">Как сильно хочу?</label>
                             <select name="Desire" class="form-select">
-                                <option value="1">Ну такое</option>
-                                <option value="2">Хотелось бы</option>
-                                <option value="3" selected>Очень хочу</option>
-                                <option value="4">🔥 МЕЧТА</option>
+                                <option value="1">😌 Ну такое (1)</option>
+                                <option value="2">🙂 Хотелось бы (2)</option>
+                                <option value="3" selected>😍 Очень хочу (3)</option>
+                                <option value="4">🔥 МЕЧТА ЖИЗНИ (4)</option>
                             </select>
                         </div>
-                        <div class="col-md-2"><button class="btn btn-success w-100">Добавить</button></div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i> Добавить</button>
+                        </div>
                     </form>
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row g-4">
+                @if (!Model.MyWishes.Any())
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-box2-heart display-1 opacity-50"></i>
+                        <p class="mt-3">Ваш список пуст. Добавьте что-нибудь!</p>
+                    </div>
+                }
+
                 @foreach (var item in Model.MyWishes)
                 {
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 shadow-sm border-@GetColor(item.Desire)">
-                            <div class="card-body">
-                                <h5 class="card-title">@item.Title</h5>
-                                <span class="badge bg-secondary">@item.Category</span>
-                                <span class="badge bg-@GetColor(item.Desire)">@item.Desire</span>
-                                @if (!string.IsNullOrEmpty(item.Link))
-                                {
-                                    <a href="@item.Link" target="_blank" class="d-block mt-2">🔗 Ссылка</a>
-                                }
-                                <form asp-action="Delete" method="post" class="mt-2 text-end">
-                                    <input type="hidden" name="id" value="@item.Id" />
-                                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
-                                </form>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-hover animate__animated animate__fadeInUp">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge rounded-pill bg-light text-dark border">@item.Category</span>
+                                    <span class="badge rounded-pill bg-@GetColor(item.Desire)">Приоритет: @item.Desire</span>
+                                </div>
+
+                                <h5 class="card-title fw-bold mt-2">@item.Title</h5>
+
+                                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                    @if (!string.IsNullOrEmpty(item.Link))
+                                    {
+                                        <a href="@item.Link" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill">
+                                            <i class="bi bi-link-45deg"></i> Ссылка
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span></span>
+                                    }
+
+                                    <form asp-action="Delete" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button class="btn btn-sm text-danger border-0 p-0" title="Удалить">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -70,19 +110,35 @@
         </div>
 
         <div class="tab-pane fade" id="partner">
-            <div class="row">
+            <div class="row g-4">
+                @if (!Model.PartnerWishes.Any())
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-search-heart display-1 opacity-50"></i>
+                        <p class="mt-3">Партнер еще ничего не добавил.</p>
+                    </div>
+                }
+
                 @foreach (var item in Model.PartnerWishes)
                 {
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 shadow-sm border-@GetColor(item.Desire)">
-                            <div class="card-body">
-                                <h5 class="card-title">@item.Title</h5>
-                                <span class="badge bg-secondary">@item.Category</span>
-                                <span class="badge bg-@GetColor(item.Desire)">@item.Desire</span>
-                                @if (!string.IsNullOrEmpty(item.Link))
-                                {
-                                    <a href="@item.Link" target="_blank" class="d-block mt-2">🔗 Ссылка</a>
-                                }
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-hover animate__animated animate__fadeInUp">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge rounded-pill bg-light text-dark border">@item.Category</span>
+                                    <span class="badge rounded-pill bg-@GetColor(item.Desire)">Приоритет: @item.Desire</span>
+                                </div>
+
+                                <h5 class="card-title fw-bold mt-2">@item.Title</h5>
+
+                                <div class="mt-auto pt-3 border-top">
+                                    @if (!string.IsNullOrEmpty(item.Link))
+                                    {
+                                        <a href="@item.Link" target="_blank" class="btn btn-sm btn-primary w-100 rounded-pill">
+                                            <i class="bi bi-cart-check"></i> Купить / Посмотреть
+                                        </a>
+                                    }
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -1,0 +1,31 @@
+﻿@model CouplesNexus.Models.ViewModels.VerifyEmailViewModel
+@{
+    ViewData["Title"] = "Подтверждение почты";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow p-4 text-center animate__animated animate__fadeInDown">
+
+                @if (TempData["DemoCode"] != null)
+                {
+                    <div class="alert alert-warning border-warning">
+                        <strong>📩 SMS (Эмуляция):</strong> Ваш код: <span class="fs-4 fw-bold">@TempData["DemoCode"]</span>
+                    </div>
+                }
+
+                <h2 class="mb-3">🔐 Введите код</h2>
+                <p class="text-muted">Мы отправили код подтверждения на @Model.Email</p>
+
+                <form asp-action="VerifyEmail" method="post">
+                    <input type="hidden" asp-for="Email" />
+                    <div class="mb-4">
+                        <input asp-for="Code" class="form-control form-control-lg text-center fs-2" maxlength="4" placeholder="0000" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">Подтвердить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

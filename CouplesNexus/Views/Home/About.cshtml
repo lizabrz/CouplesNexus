@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "О приложении";
+}
+
+<div class="text-center py-5 animate__animated animate__fadeInDown">
+    <h1 class="display-4 fw-bold text-primary">CouplesNexus</h1>
+    <p class="lead text-muted">Ваш цифровой помощник для гармонии в отношениях.</p>
+</div>
+
+<section class="container mb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-hover animate__animated animate__fadeInUp">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 display-4">❤️</div>
+                    <h3 class="h4 fw-bold">Понимание</h3>
+                    <p class="text-muted">
+                        Приложение анализирует ваши ответы в тестах и подсказывает, как лучше общаться с партнером, избегая конфликтов.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-hover animate__animated animate__fadeInUp" style="animation-delay: 0.1s">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 display-4">📅</div>
+                    <h3 class="h4 fw-bold">Планирование</h3>
+                    <p class="text-muted">
+                        Общий календарь и вишлисты помогают синхронизировать планы и делать сюрпризы, которые точно понравятся.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-hover animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 display-4">🔐</div>
+                    <h3 class="h4 fw-bold">Приватность</h3>
+                    <p class="text-muted">
+                        Личное пространство (дневник) остается личным, пока вы сами не решите поделиться мыслями с партнером.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 mb-4">
+            <div class="card bg-success bg-opacity-10 border-success h-100 animate__animated animate__fadeInLeft">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                    <h3 class="text-success fw-bold">✅ Плюсы</h3>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">🌟 <strong>Укрепление связи:</strong> Помогает узнать партнера глубже.</li>
+                        @* <li class="mb-2">🌟 <strong>Снижение стресса:</strong> ИИ-советы помогают сглаживать углы.</li> *@
+                        <li class="mb-2">🌟 <strong>Все в одном месте:</strong> Даты, подарки, эмоции.</li>
+                        <li class="mb-2">🌟 <strong>Геймификация:</strong> Отношения становятся интересной игрой.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-warning bg-opacity-10 border-warning h-100 animate__animated animate__fadeInRight">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                    <h3 class="text-warning fw-bold">⚠️ Ограничения</h3>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    <ul class="list-unstyled">
+                        @* <li class="mb-2">🔸 <strong>Нужен Интернет:</strong> Для синхронизации и работы ИИ.</li> *@
+                        <li class="mb-2">🔸 <strong>Честность:</strong> Тесты работают, только если отвечать честно.</li>
+                        <li class="mb-2">🔸 <strong>Только для двоих:</strong> Приложение рассчитано строго на пару.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="text-center py-5 animate__animated animate__zoomIn">
+    <h2 class="mb-3">Готовы улучшить свои отношения?</h2>
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg px-5 shadow rounded-pill">Начать сейчас</a>
+    }
+    else
+    {
+        <a asp-controller="Tests" asp-action="Index" class="btn btn-primary btn-lg px-5 shadow rounded-pill">Пройти новый тест</a>
+    }
+</div>

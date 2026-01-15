@@ -25,16 +25,15 @@ namespace CouplesNexus.Controllers
             var me = await _userManager.GetUserAsync(User);
             if (me == null) return RedirectToAction("Login", "Account");
 
-            // 1. Мои результаты
-            var myLove = await _context.LoveLanguageResults
-                .Where(r => r.UserId == me.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
+            // 1. Мои данные
+            var myLove = await _context.LoveLanguageResults.Where(r => r.UserId == me.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
+            var myStress = await _context.StressTestResults.Where(r => r.UserId == me.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
+            var myConflict = await _context.ConflictTestResults.Where(r => r.UserId == me.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
 
-            var myStress = await _context.StressTestResults
-                .Where(r => r.UserId == me.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
-
-            // 2. Результаты партнера
-            LoveLanguageResult? partnerLove = null;
-            StressTestResult? partnerStress = null;
+            // 2. Данные партнера
+            LoveLanguageResult? pLove = null;
+            StressTestResult? pStress = null;
+            ConflictTestResult? pConflict = null;
             string partnerName = "Партнер";
 
             if (me.PartnerId != null)
@@ -43,25 +42,22 @@ namespace CouplesNexus.Controllers
                 if (partner != null)
                 {
                     partnerName = partner.UserName ?? "Партнер";
-
-                    partnerLove = await _context.LoveLanguageResults
-                        .Where(r => r.UserId == partner.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
-
-                    partnerStress = await _context.StressTestResults
-                        .Where(r => r.UserId == partner.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
+                    pLove = await _context.LoveLanguageResults.Where(r => r.UserId == partner.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
+                    pStress = await _context.StressTestResults.Where(r => r.UserId == partner.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
+                    pConflict = await _context.ConflictTestResults.Where(r => r.UserId == partner.Id).OrderByDescending(r => r.DateTaken).FirstOrDefaultAsync();
                 }
             }
 
-            // 3. Собираем модель
             var model = new AnalyticsViewModel
             {
                 MyLoveResult = myLove,
-                PartnerLoveResult = partnerLove,
+                PartnerLoveResult = pLove,
                 MyStressResult = myStress,
-                PartnerStressResult = partnerStress,
+                PartnerStressResult = pStress,
+                MyConflict = myConflict,
+                PartnerConflict = pConflict,
                 PartnerName = partnerName
             };
-
             return View(model);
         }
     }

@@ -14,17 +14,16 @@ namespace CouplesNexus.Data
         // Психология
         public DbSet<LoveLanguageResult> LoveLanguageResults { get; set; }
         public DbSet<StressTestResult> StressTestResults { get; set; }
+        public DbSet<ConflictTestResult> ConflictTestResults { get; set; } // <--- НОВОЕ
 
         // Соцсеть
         public DbSet<DiaryEntry> DiaryEntries { get; set; }
         public DbSet<Reaction> Reactions { get; set; }
         public DbSet<CalendarEvent> CalendarEvents { get; set; }
-
-        // Админка и Фидбек (НОВОЕ)
-        public DbSet<Feedback> Feedbacks { get; set; }
-
-        // НОВЫЕ ТАБЛИЦЫ
         public DbSet<WishlistItem> WishlistItems { get; set; }
         public DbSet<Notification> Notifications { get; set; }
+
+        // Админка
+        public DbSet<Feedback> Feedbacks { get; set; }
     }
 }

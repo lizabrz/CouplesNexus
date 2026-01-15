@@ -1,58 +1,41 @@
 ﻿@model CouplesNexus.Models.ViewModels.DashboardViewModel
-
 @{
     ViewData["Title"] = "Главная";
 }
 
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show shadow-sm">
-        @TempData["Error"] <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
 @if (TempData["Success"] != null)
 {
-    <div class="alert alert-success alert-dismissible fade show shadow-sm">
-        @TempData["Success"] <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
+    <div class="alert alert-success rounded-pill text-center animate__animated animate__fadeInDown">@TempData["Success"]</div>
 }
-
 @if (ViewBag.GlobalMessage != null)
 {
-    <div class="alert alert-warning border-0 shadow text-center animate__animated animate__fadeInDown" style="background: #fff3cd; color: #856404;">
-        <h5 class="alert-heading fw-bold">📢 Объявление:</h5>
-        <p class="mb-0 fs-5">@ViewBag.GlobalMessage</p>
+    <div class="alert alert-warning border-0 shadow-sm text-center rounded-4 animate__animated animate__fadeInDown">
+        <i class="bi bi-megaphone-fill me-2"></i> @ViewBag.GlobalMessage
     </div>
 }
 
 @if (!Model.IsCoupled)
 {
-    // === ВАРИАНТ: ОДИНОК ===
-    <div class="row mt-5">
-        <div class="col-md-6 mb-4">
-            <div class="card text-center h-100 animate__animated animate__fadeInLeft">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                    <h5 class="m-0 fw-bold">Шаг 1: Ваш код</h5>
-                </div>
-                <div class="card-body d-flex flex-column justify-content-center">
-                    <p class="card-text text-muted mb-2">Отправьте этот код своему партнеру:</p>
-                    <h1 class="display-3 fw-bold" style="color: #6a11cb;">@Model.MyInviteCode</h1>
+    <div class="text-center mt-5">
+        <h1 class="font-script display-1 text-primary mb-2">CouplesNexus</h1>
+        <p class="lead mb-5">Начните свою историю здесь.</p>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+                <div class="card h-100 p-5 border-0 shadow-hover animate__animated animate__fadeInLeft">
+                    <i class="bi bi-qr-code display-1 text-primary mb-3"></i>
+                    <h3>Ваш код</h3>
+                    <h2 class="fw-bold my-3 text-primary letter-spacing-1">@Model.MyInviteCode</h2>
+                    <small class="text-muted">Отправьте этот код партнеру</small>
                 </div>
             </div>
-        </div>
-
-        <div class="col-md-6 mb-4">
-            <div class="card text-center h-100 animate__animated animate__fadeInRight">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
-                    <h5 class="m-0 fw-bold">Шаг 2: Объединение</h5>
-                </div>
-                <div class="card-body d-flex flex-column justify-content-center">
-                    <p class="card-text text-muted">Или введите код, который дал партнер:</p>
+            <div class="col-md-5">
+                <div class="card h-100 p-5 border-0 shadow-hover animate__animated animate__fadeInRight">
+                    <i class="bi bi-link-45deg display-1 text-success mb-3"></i>
+                    <h3>Ввести код</h3>
                     <form asp-controller="Partner" asp-action="Connect" method="post" class="mt-3">
-                        <div class="input-group mb-3">
-                            <input type="text" name="partnerCode" class="form-control form-control-lg text-center" placeholder="Код партнера (напр. A1B2C3)" required>
-                            <button class="btn btn-success px-4" type="submit">Связать</button>
-                        </div>
+                        <input type="text" name="partnerCode" class="form-control form-control-lg text-center mb-3" placeholder="Код партнера" required>
+                        <button class="btn btn-primary w-100">Создать пару</button>
                     </form>
                 </div>
             </div>
@@ -61,32 +44,56 @@
 }
 else
 {
-    // === ВАРИАНТ: В ПАРЕ (Анимация появления ZoomIn) ===
-    <div class="text-center mt-4">
-        <div class="card shadow-lg p-5 border-0 animate__animated animate__zoomIn">
-            <h1 class="fw-bold mb-3" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; font-size: 3.5rem;">
-                ❤️ Вы + @Model.PartnerName
+    <div class="container mt-3 animate__animated animate__fadeIn">
+
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold" style="font-family: 'Playfair Display'">
+                Вы <i class="bi bi-heart-fill text-danger mx-2 animate__animated animate__heartBeat animate__infinite"></i> @Model.PartnerName
             </h1>
-            <p class="lead text-muted">Добро пожаловать в ваш цифровой дом. Стройте отношения осознанно.</p>
+            <p class="text-muted text-uppercase" style="letter-spacing: 2px;">Вместе к гармонии</p>
 
-            <hr class="my-5 w-50 mx-auto opacity-25">
+            <div class="d-inline-block px-4 py-2 rounded-pill shadow-sm border mt-2" style="background-color: var(--bg-card);">
+                <i class="bi bi-hourglass-split text-primary"></i>
+                <span>Счастливы вместе: <strong>1 день</strong> (демо)</span>
+            </div>
+        </div>
 
-            <div class="row justify-content-center g-4">
-                <div class="col-md-3">
-                    <a class="btn btn-primary btn-lg w-100 py-3" asp-controller="Tests" asp-action="Index">
-                        ❤️ Языки Любви
-                    </a>
-                </div>
-                <div class="col-md-3">
-                    <a class="btn btn-outline-danger btn-lg w-100 py-3" asp-controller="Tests" asp-action="Stress">
-                        ⚡ Триггеры
-                    </a>
-                </div>
-                <div class="col-md-3">
-                    <a class="btn btn-success btn-lg w-100 py-3 shadow" asp-controller="Analytics" asp-action="Index">
-                        📊 Совместимость
-                    </a>
-                </div>
+        <div class="card border-0 text-white mb-5 shadow-lg overflow-hidden" style="background: var(--primary-gradient);">
+            <div class="card-body text-center p-5 position-relative">
+                <i class="bi bi-quote fs-1 position-absolute top-0 start-0 m-3 opacity-25"></i>
+                <figure class="mb-0 position-relative z-1">
+                    <blockquote class="blockquote">
+                        <p class="fs-3 fst-italic font-script">"Любить — это не значит смотреть друг на друга, любить — значит смотреть в одном направлении."</p>
+                    </blockquote>
+                    <figcaption class="blockquote-footer text-white opacity-75 mt-3">
+                        Антуан де Сент-Экзюпери
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <h3 class="mb-4 fw-bold" style="font-family: 'Playfair Display'">Быстрый доступ</h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a asp-controller="Tests" asp-action="Index" class="card text-decoration-none h-100 p-4 text-center shadow-hover">
+                    <div class="display-4 mb-3 text-primary"><i class="bi bi-clipboard-heart"></i></div>
+                    <h4 class="text-main">Пройти тест</h4>
+                    <p class="text-muted small">Узнайте больше друг о друге</p>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a asp-controller="Wishlist" asp-action="Index" class="card text-decoration-none h-100 p-4 text-center shadow-hover">
+                    <div class="display-4 mb-3 text-danger"><i class="bi bi-gift"></i></div>
+                    <h4 class="text-main">Добавить желание</h4>
+                    <p class="text-muted small">Намекните на идеальный подарок</p>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a asp-controller="Calendar" asp-action="Index" class="card text-decoration-none h-100 p-4 text-center shadow-hover">
+                    <div class="display-4 mb-3 text-success"><i class="bi bi-calendar-check"></i></div>
+                    <h4 class="text-main">Свидание</h4>
+                    <p class="text-muted small">Запланируйте совместный вечер</p>
+                </a>
             </div>
         </div>
     </div>

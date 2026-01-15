@@ -1,0 +1,52 @@
+﻿@model CouplesNexus.Models.ConflictTestResult
+@{
+    ViewData["Title"] = "Тест: Конфликты";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="text-center mb-4">
+        <h2>🔥 Ваш стиль в ссоре</h2>
+        <p class="text-muted">Оцените от 0 (никогда) до 10 (всегда), как вы ведете себя в конфликте.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form asp-action="SubmitConflict" method="post">
+                <div class="card shadow border-0 p-4">
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">1. Я стараюсь избегать острых тем и ухожу от разговора.</label>
+                        <input type="range" class="form-range" min="0" max="10" asp-for="Avoiding" oninput="out1.value = this.value">
+                        <div class="text-center text-primary fw-bold"><output id="out1">5</output></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">2. Я уступаю, лишь бы сохранить мир.</label>
+                        <input type="range" class="form-range" min="0" max="10" asp-for="Yielding" oninput="out2.value = this.value">
+                        <div class="text-center text-primary fw-bold"><output id="out2">5</output></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">3. Я настаиваю на своем и доказываю правоту до конца.</label>
+                        <input type="range" class="form-range" min="0" max="10" asp-for="Fighting" oninput="out3.value = this.value">
+                        <div class="text-center text-primary fw-bold"><output id="out3">5</output></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">4. Я ищу решение, которое устроит нас обоих (win-win).</label>
+                        <input type="range" class="form-range" min="0" max="10" asp-for="Cooperating" oninput="out4.value = this.value">
+                        <div class="text-center text-primary fw-bold"><output id="out4">5</output></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">5. Я предлагаю: "ты мне, я тебе" (компромисс).</label>
+                        <input type="range" class="form-range" min="0" max="10" asp-for="Compromising" oninput="out5.value = this.value">
+                        <div class="text-center text-primary fw-bold"><output id="out5">5</output></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 btn-lg mt-3">Узнать результат</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

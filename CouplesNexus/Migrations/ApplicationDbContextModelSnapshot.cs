@@ -48,6 +48,9 @@ namespace CouplesNexus.Migrations
                     b.Property<bool>("IsBlocked")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("tinyint(1)");
 
@@ -91,6 +94,9 @@ namespace CouplesNexus.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("varchar(256)");
 
+                    b.Property<string>("VerificationCode")
+                        .HasColumnType("longtext");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
@@ -131,6 +137,41 @@ namespace CouplesNexus.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("CalendarEvents");
+                });
+
+            modelBuilder.Entity("CouplesNexus.Models.ConflictTestResult", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Avoiding")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Compromising")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Cooperating")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateTaken")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Fighting")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Yielding")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ConflictTestResults");
                 });
 
             modelBuilder.Entity("CouplesNexus.Models.DiaryEntry", b =>

@@ -24,7 +24,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 .AddDefaultTokenProviders();
 
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddTransient<CouplesNexus.Services.IEmailService, CouplesNexus.Services.EmailService>();
 var app = builder.Build();
 
 // --- ЗАПУСК SEEDER (СОЗДАНИЕ АДМИНА) ---
