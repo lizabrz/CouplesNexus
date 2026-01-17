@@ -83,7 +83,7 @@
                 // Убраны эмодзи из текста алерта
                 let msg = "Событие: " + info.event.title + "\nОписание: " + desc;
 
-                if (info.event.extendedProps.isMine) {
+                if (info.event.extendedProps.isMine) { 
                     if(confirm(msg + "\n\nУдалить это событие?")) {
                         deleteEvent(info.event.id);
                     }
